@@ -1,0 +1,412 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHIMA ENGINEERING || Invoice </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f7fc;
+        }
+
+        .invoice-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-header {
+            border: 2px solid #379545;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .logo-box img {
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .work-card {
+            border: 1px solid #dcdcdc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: #fafafa;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .invoice-no {
+            font-weight: bold;
+            color: red;
+            font-size: 18px;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .action-buttons .btn {
+            min-width: 180px;
+            margin: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+
+        @media(max-width:768px) {
+            .company-header {
+                text-align: center;
+            }
+
+            .logo-box {
+                margin-bottom: 20px;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-4">
+
+        <div class="invoice-box">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- Header -->
+                <div class="company-header mb-4">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-3 text-center">
+                            <div class="logo-box">
+                                <img src="{% static 'images/mee.png' %}" alt="logo">
+                            </div>
+                        </div>
+
+                        <div class="col-md-9">
+
+                            <h2 class="fw-bold">MAHIMA ENGINEERING</h2>
+
+                            <div class="row mt-3">
+
+                                <div class="col-md-6">
+                                    <p><strong>GSTIN :</strong> 27HPGPM1742R1Z5</p>
+                                    <p><strong>Mobile :</strong> +91 9583225188</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p><strong>Address :</strong> PAP R-101, Rabale MIDC Road,
+                                        Navi Mumbai Thane, Maharashtra - 400701</p>
+                                    <p><strong>Email :</strong>
+                                        biswanathmohanty226@gmail.com</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Invoice No -->
+                 <div class="text-start mb-4">
+                   <a href="{% url 'dashboard' %}" class="btn btn-success">
+                    <i class="fa-solid fa-arrow-left fa-shake" title="Back to Home" style="color: rgb(99, 230, 190);"></i>
+                    Back To Home
+                   </a>
+
+                </div>
+                <!-- <div class="text-end mb-4">
+                    <div class="invoice-no">
+                        Invoice No : INV/26-27/{{ next_invoice }}
+                    </div>
+                </div> -->
+
+                <!-- Customer Details -->
+                <div class="mb-5">
+
+                    <div class="section-title">
+                        Customer Details
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control"
+                                name="customer_name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">GSTIN</label>
+                            <input type="text" class="form-control"
+                                name="gstin">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea rows="4" class="form-control"
+                                name="address"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Work Details -->
+                <div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div class="section-title m-0">
+                            Work Details
+                        </div>
+
+                    </div>
+
+                    <!-- Work Container -->
+                    <div id="workContainer">
+
+                        <!-- First Work Card -->
+                        <div class="work-card">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Challan No</label>
+                                    <input type="text" class="form-control"
+                                        name="challan_no[]">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">HSN / SAC No</label>
+                                    <input type="text" class="form-control"
+                                        name="hsn_no[]">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">PO Number</label>
+                                    <input type="text" class="form-control"
+                                        name="po_number[]">
+                                </div>
+
+                                
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Vehicle No</label>
+                                    <input type="text" class="form-control"
+                                        name="vehicle_no[]">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Place of Supply</label>
+                                    <input type="text" class="form-control"
+                                        name="place_supply[]">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Delivery Date</label>
+                                    <input type="date" class="form-control"
+                                        name="delivery_date[]">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Item Name</label>
+                                    <input type="text" class="form-control"
+                                        name="item_name[]">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label">Rate / Item</label>
+                                    <input type="number" class="form-control"
+                                        name="rate[]">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label">Qty</label>
+                                    <input type="number" class="form-control"
+                                        name="qty[]">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                     <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div class="section-title m-0">
+                           
+                        </div>
+                         <button type="button"
+                            class="btn btn-primary"
+                            onclick="addWorkDetails()">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Add New Challan
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Center Buttons -->
+                    <div class="action-buttons">
+
+                       
+                        <button type="reset"
+                            class="btn btn-danger">
+
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Reset
+
+                        </button>
+
+                        <button type="submit"
+                            class="btn btn-success">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function addWorkDetails() {
+
+            let container = document.getElementById("workContainer");
+
+            let newCard = document.createElement("div");
+
+            newCard.classList.add("work-card");
+
+            newCard.innerHTML = `
+
+                <button type="button"
+                    class="btn btn-danger btn-sm remove-btn"
+                    onclick="removeCard(this)">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Challan No</label>
+                        <input type="text" class="form-control"
+                            name="challan_no[]">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">HSN / SAC No</label>
+                        <input type="text" class="form-control"
+                            name="hsn_no[]">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">PO Number</label>
+                        <input type="text" class="form-control"
+                            name="po_number[]">
+                    </div>
+
+
+                    <div class="col-md-6">
+                        <label class="form-label">Vehicle No</label>
+                        <input type="text" class="form-control"
+                            name="vehicle_no[]">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Place of Supply</label>
+                        <input type="text" class="form-control"
+                            name="place_supply[]">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Delivery Date</label>
+                        <input type="date" class="form-control"
+                            name="delivery_date[]">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Item Name</label>
+                        <input type="text" class="form-control"
+                            name="item_name[]">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Rate / Item</label>
+                        <input type="number" class="form-control"
+                            name="rate[]">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Qty</label>
+                        <input type="number" class="form-control"
+                            name="qty[]">
+                    </div>
+
+                </div>
+            `;
+
+            container.appendChild(newCard);
+        }
+
+        function removeCard(button) {
+            button.parentElement.remove();
+        }
+
+    </script>
+
+</body>
+
+</html>

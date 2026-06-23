@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Receive Records</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+ <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#f4f6f9;
+            font-family:Arial, sans-serif;
+        }
+
+        .main-container{
+            padding:30px;
+        }
+
+        .page-title{
+            font-size:32px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        .table-box{
+            background:white;
+            border-radius:20px;
+            padding:25px;
+            margin-top:25px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .search-box{
+            max-width:300px;
+        }
+
+        .table{
+            margin-top:20px;
+        }
+
+        .table thead{
+            background:#111827;
+            color:white;
+        }
+
+        .table th{
+            text-align:center;
+            vertical-align:middle;
+            padding:15px;
+        }
+
+        .table td{
+            text-align:center;
+            vertical-align:middle;
+            padding:15px;
+        }
+
+        .table tbody tr{
+            transition:0.3s;
+        }
+
+        .table tbody tr:hover{
+            background:#f1f5f9;
+            transform:scale(1.01);
+        }
+
+        .company-name{
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .month-badge{
+            background:#16a34a;
+            color:white;
+            padding:6px 15px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        .action-btn{
+            width:35px;
+            height:35px;
+            border:none;
+            border-radius:10px;
+            color:white;
+            margin:2px;
+            transition:0.3s;
+        }
+
+        .show-btn{
+            background:#2563eb;
+        }
+
+        .edit-btn{
+            background:#f59e0b;
+        }
+
+        .pdf-btn{
+            background:#dc2626;
+        }
+
+        .action-btn:hover{
+            transform:translateY(-3px);
+            opacity:0.9;
+        }
+
+        .top-section{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
+        }
+
+        .record-count{
+            background:#111827;
+            color:white;
+            padding:10px 18px;
+            border-radius:12px;
+            font-size:15px;
+        }
+
+        @media(max-width:768px){
+
+            .main-container{
+                padding:15px;
+            }
+
+            .page-title{
+                font-size:24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid main-container">
+
+        <!-- TOP SECTION -->
+
+        <div class="top-section">
+
+            <div>
+
+                <h1 class="page-title">
+
+                    <i class="fa-solid fa-receipt"></i>
+                    Receive Records
+                    
+
+                </h1>
+                <a href="{% url 'dashboard' %}" class="btn btn-success">Back to Home</a>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                <div class="search-box">
+
+                    <input type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search Company Name">
+
+                </div>
+
+                <div class="record-count">
+
+                    Total Records :
+                    {{ grouped_data|length }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-box">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle"
+                    id="receiveTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sl No</th>
+                            <th>Company Name</th>
+                            <th>Month</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for company, works in grouped_data.items %}
+
+                        <tr>
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td class="company-name">
+                                {{ company }}
+                            </td>
+
+                            <td>
+
+                                <span class="month-badge">
+
+                                    {{ works.0.invoice.created_at|date:"d F Y" }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <!-- VIEW -->
+
+                                <button class="action-btn pdf-btn"  onclick="openInvoice()">
+
+                                   <i class="fa-regular fa-file-pdf"></i>
+
+                                </button>
+
+                                <!-- EDIT -->
+
+                                <button class="action-btn show-btn">
+
+                                     <i class="fa fa-eye"></i>
+
+                                </button>
+
+                                <!-- DELETE -->
+
+                                <button class="action-btn edit-btn">
+
+                                    <i class="fa-solid fa-pen-to-square"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="4"
+                                class="text-danger fw-bold">
+
+                                No Receive Records Found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH SCRIPT -->
+
+    <script>
+
+        document
+            .getElementById("searchInput")
+            .addEventListener("keyup", function () {
+
+                let value =
+                    this.value.toLowerCase();
+
+                let rows =
+                    document.querySelectorAll(
+                        "#receiveTable tbody tr"
+                    );
+
+                rows.forEach((row) => {
+
+                    let text =
+                        row.textContent.toLowerCase();
+
+                    if (text.includes(value)) {
+
+                        row.style.display = "";
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+            });
+
+    </script>
+    <script>
+
+function openInvoice(){
+
+    let invoiceWindow = window.open("", "_blank");
+
+    invoiceWindow.document.write(`
+
+    <!DOCTYPE html>
+
+    <html>
+
+    <head>
+
+        <title>Invoice</title>
+
+        <style>
+
+            body{
+                font-family:Arial;
+                padding:20px;
+            }
+
+            .invoice-box{
+                border:2px solid black;
+                padding:20px;
+            }
+
+            .top{
+                display:flex;
+                justify-content:space-between;
+                margin-bottom:20px;
+            }
+
+            .company-details{
+                line-height:1.8;
+            }
+
+            table{
+                width:100%;
+                border-collapse:collapse;
+                margin-top:20px;
+            }
+
+            table, th, td{
+                border:1px solid black;
+            }
+
+            th, td{
+                padding:10px;
+                text-align:center;
+            }
+
+            .footer{
+                margin-top:40px;
+                display:flex;
+                justify-content:space-between;
+            }
+
+            .signature{
+                margin-top:80px;
+                text-align:right;
+            }
+
+            .title{
+                text-align:center;
+                font-size:28px;
+                font-weight:bold;
+                margin-bottom:20px;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="invoice-box">
+
+            <div class="title">
+                MAHIMA ENGINEERING
+            </div>
+
+            <div class="top">
+
+                <div class="company-details">
+
+                    <b>GSTIN :</b> 27HFGP1117A2R5 <br>
+                    <b>Address :</b> MIDC Area, Maharashtra <br>
+                    <b>Mobile :</b> 9876543210 <br>
+                    <b>Email :</b> mahimaengineering@gmail.com
+
+                </div>
+
+                <div>
+
+                    <b>Invoice No :</b> 001 <br><br>
+                    <b>Date :</b> ${new Date().toLocaleDateString()}
+
+                </div>
+
+            </div>
+
+            <table>
+
+                <tr>
+
+                    <th>Sl No</th>
+                    <th>Description</th>
+                    <th>HSN/SAC</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+
+                </tr>
+
+                <tr>
+
+                    <td>1</td>
+                    <td>Engineering Work</td>
+                    <td>9985</td>
+                    <td>1</td>
+                    <td>5000</td>
+                    <td>5000</td>
+
+                </tr>
+
+                <tr>
+
+                    <td colspan="5">
+                        <b>Total</b>
+                    </td>
+
+                    <td>
+                        <b>5000</b>
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <div class="footer">
+
+                <div>
+
+                    <b>Bank Details</b><br><br>
+
+                    Bank : SBI <br>
+                    A/C No : XXXXXXXX <br>
+                    IFSC : SBIN0000
+
+                </div>
+
+                <div class="signature">
+
+                    Receiver Signature
+
+                </div>
+                <a href="{% url 'receive' %}" class="btn btn-success">Back to Home</a>
+
+            </div>
+
+        </div>
+
+    </body>
+
+    </html>
+
+    `);
+
+}
+
+</script>
+
+</body>
+
+</html>
